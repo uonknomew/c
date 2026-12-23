@@ -19,11 +19,11 @@ i{width:30px;height:30px;border-radius:50%;border:3px solid rgba(255,255,255,.2)
     try {
       const r = await get(id + ".html");
       if (r.ok) {
-        const [html, v] = await Promise.all([r.text(), get("v/" + id + ".mp4")]);
+        const [html, v] = await Promise.all([r.text(), get("v/" + id + ".m4a")]);
         if (v.ok) {
-          const url = URL.createObjectURL(new Blob([await v.arrayBuffer()], { type: "video/mp4" }));
+          const url = URL.createObjectURL(new Blob([await v.arrayBuffer()], { type: "audio/mp4" }));
           const at = location.origin + (path[0] ? "/" + path[0] : "") + "/";
-          const page = html.replace('src="' + at + "v/" + id + '.mp4"', 'src="' + url + '"').replaceAll(at + "v/" + id + ".jpg", raw + "v/" + id + ".jpg");
+          const page = html.replace("<html ", "<html data-soon ").replace(at + "v/" + id + ".m4a", url).replaceAll(at + "v/" + id, raw + "v/" + id);
           document.open(); document.write(page); document.close();
           return;
         }
