@@ -9,6 +9,9 @@
 <meta property="og:url" content="https://uonknomew.github.io/c/g3xfuj">
 <meta property="og:image" content="https://uonknomew.github.io/c/v/g3xfuj.jpg">
 <meta property="og:image:width" content="1080"><meta property="og:image:height" content="1080">
+<!-- Messages plays this by itself in the chat: every chosen line, the words lighting up as they are sung -->
+<meta property="og:video" content="https://uonknomew.github.io/c/v/g3xfuj-p.mp4"><meta property="og:video:secure_url" content="https://uonknomew.github.io/c/v/g3xfuj-p.mp4">
+<meta property="og:video:type" content="video/mp4"><meta property="og:video:width" content="720"><meta property="og:video:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#08070b">
@@ -33,7 +36,7 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
 #song img{flex:none;width:54px;height:54px;border-radius:10px;object-fit:cover;background:#222;box-shadow:0 6px 22px rgba(0,0,0,.45)}
 #song span{min-width:0}#song b,#song em{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #song b{font-size:18px;font-weight:800}#song em{font-style:normal;font-size:15px;color:rgba(255,255,255,.72)}
-#ui{position:fixed;z-index:3;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 20px max(14px,env(safe-area-inset-bottom));pointer-events:none}
+#ui{position:fixed;z-index:3;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 20px max(14px,env(safe-area-inset-bottom));pointer-events:none;transition:opacity .2s}
 #ui a,#ui button{pointer-events:auto}
 button,.pill{border:0;font:inherit;color:#fff;text-decoration:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;height:48px;border-radius:99px;font-size:16px;font-weight:650;line-height:1;white-space:nowrap;
  background:rgba(255,255,255,.15);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);transition:opacity .25s,background .2s}
@@ -50,8 +53,11 @@ button:active,.pill:active{background:rgba(255,255,255,.3)}
 #dots{display:flex;gap:7px;height:7px}
 #dots i{width:7px;height:7px;border-radius:9px;background:#fff;opacity:.32}
 #by{font-size:12.5px;color:rgba(255,255,255,.6);text-decoration:none;padding:2px 8px}
+.guest #by{font-size:14px;font-weight:650;color:#fff;padding:7px 12px;margin-bottom:-4px;white-space:nowrap}.guest #by b{font-weight:650;text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);text-underline-offset:3px}
 .phone #full{position:fixed;height:38px;padding:0 15px 0 13px;font-size:14px;gap:7px}.phone #full svg{width:13px;height:13px}.phone #song{max-width:calc(100% - 158px)}
-.phone #bar>.wide{font-size:15px;gap:8px;padding:0 10px;flex:1.75 1 0}.phone #bar>.white{order:-1;flex:1 1 0}
+.phone #bar>.wide{font-size:15px;gap:8px;padding:0 10px;flex:1.75 1 0}.phone #bar>.white{order:-1;flex:1 1 0}.mine #bar>.white{flex:1.75 1 0}.mine #bar>#share{flex:1 1 0}.mine #bar>#sound{order:1}
+#hand{position:fixed;inset:0;z-index:6;width:100%;height:100%;border:0;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#0b0a0e;color:#fff;font-size:23px;font-weight:800;letter-spacing:-.01em}
+#hand[hidden]{display:none}#hand small{font-size:15.5px;font-weight:550;letter-spacing:0;color:rgba(255,255,255,.72)}
 #bar>[aria-disabled=true]{opacity:.55}
 .wave{display:none}.on .wave{display:inline}.on .off2{display:none}
 @keyframes down{from{opacity:0;transform:translateY(-18px)}}
@@ -72,6 +78,7 @@ button:active,.pill:active{background:rgba(255,255,255,.3)}
 </div>
 <a id="by" href="https://github.com/uonknomew/Spotify-Tweaks-Mac">Made with Spotify Tweaks for Mac</a>
 </div>
+<button id="hand" hidden>Your Mac is making the story<small>Getting the video…</small></button>
 <audio id="a" src="https://uonknomew.github.io/c/v/g3xfuj.m4a" preload="auto" playsinline></audio>
 <script id="d" type="application/json">{"lines":["Někdy je to tak","A nezmůžeš s tím nic,","Můžeš se jen smát ze svých plných plic."],"style":"karaoke","env":"2bc99fddcb2zifgfgjhqtrqpptc42311durrwtvzzmjkkjfzzxxtvkzhefdcb7bab969ziad9baacfdebcv6322119a6akdczhhbdcc6bdcaaaqnkfffc9cdbbbczkljfde6caa9884x342212eba99dazjjffg598b7764tec8c968787699srljfihbdfffedue642246jnbgghzphcdce7adcf9ffzngbba9dk6jg63xxoqoonmxzzwxso300","dur":8.533333333333333,"pal":[[52,98,163],[87,157,200],[111,98,154]],"w":[[0.9,1.499,1.799,2.099],[2.78,2.931,3.609,3.759,4.061],[4.73,5.217,5.461,5.785,6.191,6.435,6.922,7.49]]}</script>
 <script>
@@ -82,9 +89,19 @@ const STYLES = ["aurora", "karaoke", "kinetic", "glitch"], NAMES = ["Aurora", "K
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, p) => a + (b - a) * p;
 const easeOut = (p) => 1 - Math.pow(1 - clamp(p), 4), easeExp = (p) => (p = clamp(p), p >= 1 ? 1 : 1 - Math.pow(2, -10 * p));
 const backOut = (p) => { p = clamp(p); return 1 + 2.9 * Math.pow(p - 1, 3) + 1.9 * Math.pow(p - 1, 2); };
-const calm = matchMedia("(prefers-reduced-motion:reduce)").matches, mine = location.hash === "#send";
+const calm = matchMedia("(prefers-reduced-motion:reduce)").matches, auto = location.hash === "#auto", mine = auto || location.hash === "#send";
 const MP4 = { type: "video/mp4" }, phone = matchMedia("(pointer:coarse)").matches && !!navigator.share && !!window.File && !!navigator.canShare?.({ files: [new File([new Uint8Array(1)], "a.mp4", MP4)] });
-document.body.classList.toggle("phone", phone);
+document.body.classList.toggle("phone", phone); document.body.classList.toggle("mine", phone && mine); document.body.classList.toggle("guest", !mine);
+if (!mine) $("by").innerHTML = "Made with <b>Spotify Tweaks for Mac</b>";
+const BASE = "https://uonknomew.github.io/c/", ID = "g3xfuj", RAW = "https://raw.githubusercontent.com/" + location.hostname.split(".")[0] + "/" + (BASE.split("/")[3] || location.hostname) + "/HEAD/";
+// The page is online before the song has even been recorded. Whatever isn't there yet comes straight from the repo.
+async function part(f, tries = 40) {
+  for (let n = 0; n < tries; n++) {
+    for (const at of [BASE, RAW]) try { const r = await fetch(at + f, n ? { cache: "no-store" } : {}); if (r.ok) return r; } catch {}
+    await new Promise((r) => setTimeout(r, 1500));
+  }
+  throw new Error(f);
+}
 const link = location.origin + location.pathname, audio = $("a"), stage = $("stage"), box = $("words");
 const css = (c, a) => "rgba(" + c.map((v) => v | 0).join() + "," + a + ")";
 
@@ -101,7 +118,7 @@ const lines = D.lines.map((text, li) => {
 lines.forEach((l, i) => { l.li = i; l.words.forEach((w) => (w.li = i)); });
 const words = lines.flatMap((l) => l.words); words.forEach((w, i) => (w.i = i));
 const start = lines.map((l) => l.words[0].t), last = lines.length - 1, DUR = D.dur;
-const env = Array.from(D.env || "", (c) => parseInt(c, 36) / 35);
+const beatOf = (d) => Array.from(d.env || "", (c) => parseInt(c, 36) / 35); let env = beatOf(D);
 
 // The same layout as the card: karaoke is a scroll, the others fill the picture with the biggest type that fits.
 const probe = document.createElement("canvas").getContext("2d"), FONT = getComputedStyle(stage).fontFamily;
@@ -168,6 +185,13 @@ function hear() {   // only ever called straight from a tap: that is when a phon
 }
 function go(t) { clock = t; tail = 0; hear(); }
 function pause(on) { paused = on; if (on) audio.pause(); else if (sound) hear(); }
+let late = false;
+function fetchSound() {
+  if (late) return; late = true;
+  part("v/" + ID + ".m4a").then((r) => r.arrayBuffer()).then((b) => { audio.src = URL.createObjectURL(new Blob([b], { type: "audio/mp4" })); if (sound && !paused) hear(); }).catch(() => {});
+}
+audio.addEventListener("error", fetchSound); if (audio.error || audio.networkState === 3) fetchSound();
+if (!env.length) part(ID + ".html").then(async (r) => { let t = await r.text(); if (!/"env":"\w/.test(t)) t = await (await fetch(RAW + ID + ".html", { cache: "no-store" })).text(); env = beatOf(JSON.parse(t.split('application/json">')[1].split("<\/script>")[0])); }).catch(() => {});
 audio.addEventListener("ended", () => { if (sound && !tail) tail = 0.001; });
 document.addEventListener("visibilitychange", () => { if (document.hidden) audio.pause(); else if (sound && !paused && scrub === null) audio.play().catch(() => {}); });
 function tick(dt) {
@@ -429,16 +453,30 @@ sent.onclick = async () => {
   say(await copy() ? "Link copied" : link.replace("https://", ""), 2600);
 };
 // the video goes straight into Instagram's story editor. It has to be here before the tap: Safari opens the share sheet only right from one.
-function load() { if (!phone || get) return; get = fetch("https://uonknomew.github.io/c/v/g3xfuj.mp4").then((r) => { if (!r.ok) throw 0; return r.blob(); }).then((b) => (file = new File([b], "Zakazane uvolneni lyric card.mp4", MP4))); get.catch(() => (get = null)); }
+function load() { if (!phone || get) return; get = part("v/" + ID + ".mp4", 80).then((r) => r.arrayBuffer()).then((b) => (file = new File([b], "Zakazane uvolneni lyric card.mp4", MP4))); get.catch(() => (get = null)); }
 if (phone) {
-  sent.className = "wide white"; sentText.hidden = false; $("story").hidden = false; $("full").lastElementChild.textContent = "Full song";
+  const story = $("story");
+  (mine ? story : sent).classList.add("white"); sent.classList.replace("round", "wide");
+  sentText.hidden = false; story.hidden = false; $("full").lastElementChild.textContent = "Full song";
   if (mine) load();
-  $("story").onclick = async () => {
-    copy(); load();
-    if (!file) { say("Getting your story ready…", 20000); await get?.catch(() => {}); if (!file) return say("It didn't load. Try again.", 3000); }
-    audio.pause(); paused = true;
-    try { await navigator.share({ files: [file] }); say("Make it tappable: sticker, Link, paste", 9000); } catch (e) { if (e.name === "NotAllowedError") say("Ready. Tap once more", 5000); }
+  // one tap: the share sheet with the video in it. The card's link is copied on the way, for Instagram's Link sticker
+  const label = story.lastChild, name = label.textContent;
+  story.onclick = async () => {
+    if (!file) {
+      load(); label.textContent = "Getting it…"; story.setAttribute("aria-disabled", "true");
+      await get?.catch(() => {}); story.removeAttribute("aria-disabled"); label.textContent = file ? "Ready, tap" : "Try again";
+      return;
+    }
+    copy(); audio.pause(); paused = true; label.textContent = name;
+    try { await navigator.share({ files: [file] }); } catch (e) { if (e.name !== "AbortError") label.textContent = "Tap once more"; }
   };
+  // opened by Mac Tweaks, which does the taps from here: the whole screen is one button that opens the share sheet
+  if (auto) {
+    const hand = $("hand"), line = hand.lastElementChild;
+    hand.hidden = false;
+    (async () => { load(); await get?.catch(() => {}); line.textContent = file ? "Ready to share" : "The video didn't load"; })();
+    hand.onclick = async () => { if (!file) return; try { await navigator.share({ files: [file] }); line.textContent = "Video saved"; } catch { line.textContent = "Ready to share"; } };
+  }
 }
 
 // ---------- go ----------
@@ -449,6 +487,7 @@ function frame(n) {
     mix.v += ((mix.to - mix.m) * 210 - mix.v * 29) * dt; mix.m = clamp(mix.m + mix.v * dt);
     if (Math.abs(mix.to - mix.m) < 0.004) { if (mix.to) mix.a = mix.b; mix.m = 0; mix.v = 0; mix.to = null; settle(); }
   }
+  if (auto) return;   // nothing moves behind the plain page Mac Tweaks works with
   tick(dt); draw(dt); for (let i = 0; i < 2; i++) physics(dt / 2); paint(dt);
   requestAnimationFrame(frame);
 }

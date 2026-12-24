@@ -9,6 +9,9 @@
 <meta property="og:url" content="https://uonknomew.github.io/c/d27wb2">
 <meta property="og:image" content="https://uonknomew.github.io/c/v/d27wb2.jpg">
 <meta property="og:image:width" content="1080"><meta property="og:image:height" content="1080">
+<!-- Messages plays this by itself in the chat: every chosen line, the words lighting up as they are sung -->
+<meta property="og:video" content="https://uonknomew.github.io/c/v/d27wb2-p.mp4"><meta property="og:video:secure_url" content="https://uonknomew.github.io/c/v/d27wb2-p.mp4">
+<meta property="og:video:type" content="video/mp4"><meta property="og:video:width" content="720"><meta property="og:video:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#08070b">
@@ -51,18 +54,10 @@ button:active,.pill:active{background:rgba(255,255,255,.3)}
 #dots i{width:7px;height:7px;border-radius:9px;background:#fff;opacity:.32}
 #by{font-size:12.5px;color:rgba(255,255,255,.6);text-decoration:none;padding:2px 8px}
 .guest #by{font-size:14px;font-weight:650;color:#fff;padding:7px 12px;margin-bottom:-4px;white-space:nowrap}.guest #by b{font-weight:650;text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);text-underline-offset:3px}
-#veil{position:fixed;inset:0;z-index:4;background:rgba(5,4,8,.5);opacity:0;pointer-events:none;transition:opacity .25s}
-#steps{position:fixed;z-index:5;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));max-width:440px;margin:0 auto;padding:22px 20px 20px;border-radius:34px;background:rgba(24,21,30,.9);-webkit-backdrop-filter:blur(34px) saturate(1.6);backdrop-filter:blur(34px) saturate(1.6);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.2),0 20px 60px rgba(0,0,0,.45);
- transform:translateY(calc(100% + 40px));visibility:hidden;transition:transform .28s cubic-bezier(.16,0,0,1),visibility 0s .28s}
-.steps #veil{opacity:1;pointer-events:auto}.steps #ui{opacity:0;pointer-events:none}.steps #ui *{pointer-events:none!important}.steps #steps{transform:none;visibility:visible;transition:transform .42s cubic-bezier(.16,0,0,1)}
-#steps h2{margin:0 0 16px 4px;font-size:21px;font-weight:800;letter-spacing:-.01em}
-#steps ol{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:13px}
-#steps li{display:flex;align-items:center;gap:13px;font-size:16px;font-weight:600;line-height:1.25}
-#steps li svg{flex:none;width:36px;height:36px;padding:8px;border-radius:11px;background:rgba(255,255,255,.13)}
-#steps small{display:block;font-size:13.5px;font-weight:500;color:rgba(255,255,255,.68);margin-top:1px}
-#go{width:100%;height:52px;background:#fff;color:#0b0a0e;font-size:17px;font-weight:700}#go:active{background:#dcdae2}#go[aria-disabled=true]{opacity:.6}
 .phone #full{position:fixed;height:38px;padding:0 15px 0 13px;font-size:14px;gap:7px}.phone #full svg{width:13px;height:13px}.phone #song{max-width:calc(100% - 158px)}
 .phone #bar>.wide{font-size:15px;gap:8px;padding:0 10px;flex:1.75 1 0}.phone #bar>.white{order:-1;flex:1 1 0}.mine #bar>.white{flex:1.75 1 0}.mine #bar>#share{flex:1 1 0}.mine #bar>#sound{order:1}
+#hand{position:fixed;inset:0;z-index:6;width:100%;height:100%;border:0;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#0b0a0e;color:#fff;font-size:23px;font-weight:800;letter-spacing:-.01em}
+#hand[hidden]{display:none}#hand small{font-size:15.5px;font-weight:550;letter-spacing:0;color:rgba(255,255,255,.72)}
 #bar>[aria-disabled=true]{opacity:.55}
 .wave{display:none}.on .wave{display:inline}.on .off2{display:none}
 @keyframes down{from{opacity:0;transform:translateY(-18px)}}
@@ -83,12 +78,7 @@ button:active,.pill:active{background:rgba(255,255,255,.3)}
 </div>
 <a id="by" href="https://github.com/uonknomew/Spotify-Tweaks-Mac">Made with Spotify Tweaks for Mac</a>
 </div>
-<div id="veil"></div>
-<div id="steps" role="dialog" aria-modal="true" aria-labelledby="sh"><h2 id="sh">Put it in your story</h2><ol>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5.500"/><circle cx="12" cy="12" r="4.200"/><path d="M17.300 6.700h.01"/></svg><span>Choose Instagram, then Story</span></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round"><path d="M20.500 13V7a3.500 3.500 0 0 0-3.500-3.500H7A3.500 3.500 0 0 0 3.500 7v10A3.500 3.500 0 0 0 7 20.500h6zM13 20.500V16a3 3 0 0 1 3-3h4.500"/></svg><span>Tap the sticker button, pick Link</span></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.500 4.500 0 0 0 6.400 0l3-3A4.500 4.500 0 0 0 13 4.600l-1 1M14 10a4.500 4.500 0 0 0-6.400 0l-3 3A4.500 4.500 0 0 0 11 19.400l1-1"/></svg><span>Paste<small>The link to this card is already copied</small></span></li>
-</ol><button id="go">Continue</button></div>
+<button id="hand" hidden>Your Mac is making the story<small>Getting the video…</small></button>
 <audio id="a" src="https://uonknomew.github.io/c/v/d27wb2.m4a" preload="auto" playsinline></audio>
 <script id="d" type="application/json">{"env":"1631xwzxrjgb628txsnjvvzxrmhb72231212ovxtriba83100011fnke8evzzsqgda42111117xxxtrwtzvrjba734xzxtqhda62duxulgwwyvojgb62222111usxtpibb73111121hmjd7hxzyuogc84211111fxzzrpzzzwogab62cyzzsqhe952itzonghf94211111fwxwtnhe84121221001112jnic6ovzwtlfd73111111mwxvtpvzzurf9a74fwzxtngd942puurjlwzxrnhe94122111bwxzsqfaa51111116klhb6rvzwskfb73111111oyzl930","pal":[[151,65,177],[140,42,73],[148,63,125]],"lines":["She in a short skirt, huh, and she know what she doin'","She leave a boy hurt, a pretty girl'll do it","She came out wit' a smirk, she bit me and it burns","She said it wouldn't hurt, yeah"],"w":[[0.9,1.08,1.215,1.305,1.575,1.889,2.114,2.294,2.474,2.699,2.924,3.104],[3.81,4.032,4.365,4.476,4.699,5.032,5.143,5.532,5.976,6.142],[6.75,6.935,7.166,7.35,7.581,7.673,7.997,8.181,8.366,8.504,8.689,8.828],[9.52,9.707,9.941,10.081,10.502,10.782]],"dur":11.266666666666667,"style":"karaoke"}</script>
 <script>
@@ -99,10 +89,19 @@ const STYLES = ["aurora", "karaoke", "kinetic", "glitch"], NAMES = ["Aurora", "K
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, p) => a + (b - a) * p;
 const easeOut = (p) => 1 - Math.pow(1 - clamp(p), 4), easeExp = (p) => (p = clamp(p), p >= 1 ? 1 : 1 - Math.pow(2, -10 * p));
 const backOut = (p) => { p = clamp(p); return 1 + 2.9 * Math.pow(p - 1, 3) + 1.9 * Math.pow(p - 1, 2); };
-const calm = matchMedia("(prefers-reduced-motion:reduce)").matches, mine = location.hash === "#send";
+const calm = matchMedia("(prefers-reduced-motion:reduce)").matches, auto = location.hash === "#auto", mine = auto || location.hash === "#send";
 const MP4 = { type: "video/mp4" }, phone = matchMedia("(pointer:coarse)").matches && !!navigator.share && !!window.File && !!navigator.canShare?.({ files: [new File([new Uint8Array(1)], "a.mp4", MP4)] });
 document.body.classList.toggle("phone", phone); document.body.classList.toggle("mine", phone && mine); document.body.classList.toggle("guest", !mine);
 if (!mine) $("by").innerHTML = "Made with <b>Spotify Tweaks for Mac</b>";
+const BASE = "https://uonknomew.github.io/c/", ID = "d27wb2", RAW = "https://raw.githubusercontent.com/" + location.hostname.split(".")[0] + "/" + (BASE.split("/")[3] || location.hostname) + "/HEAD/";
+// The page is online before the song has even been recorded. Whatever isn't there yet comes straight from the repo.
+async function part(f, tries = 40) {
+  for (let n = 0; n < tries; n++) {
+    for (const at of [BASE, RAW]) try { const r = await fetch(at + f, n ? { cache: "no-store" } : {}); if (r.ok) return r; } catch {}
+    await new Promise((r) => setTimeout(r, 1500));
+  }
+  throw new Error(f);
+}
 const link = location.origin + location.pathname, audio = $("a"), stage = $("stage"), box = $("words");
 const css = (c, a) => "rgba(" + c.map((v) => v | 0).join() + "," + a + ")";
 
@@ -119,7 +118,7 @@ const lines = D.lines.map((text, li) => {
 lines.forEach((l, i) => { l.li = i; l.words.forEach((w) => (w.li = i)); });
 const words = lines.flatMap((l) => l.words); words.forEach((w, i) => (w.i = i));
 const start = lines.map((l) => l.words[0].t), last = lines.length - 1, DUR = D.dur;
-const env = Array.from(D.env || "", (c) => parseInt(c, 36) / 35);
+const beatOf = (d) => Array.from(d.env || "", (c) => parseInt(c, 36) / 35); let env = beatOf(D);
 
 // The same layout as the card: karaoke is a scroll, the others fill the picture with the biggest type that fits.
 const probe = document.createElement("canvas").getContext("2d"), FONT = getComputedStyle(stage).fontFamily;
@@ -186,6 +185,13 @@ function hear() {   // only ever called straight from a tap: that is when a phon
 }
 function go(t) { clock = t; tail = 0; hear(); }
 function pause(on) { paused = on; if (on) audio.pause(); else if (sound) hear(); }
+let late = false;
+function fetchSound() {
+  if (late) return; late = true;
+  part("v/" + ID + ".m4a").then((r) => r.arrayBuffer()).then((b) => { audio.src = URL.createObjectURL(new Blob([b], { type: "audio/mp4" })); if (sound && !paused) hear(); }).catch(() => {});
+}
+audio.addEventListener("error", fetchSound); if (audio.error || audio.networkState === 3) fetchSound();
+if (!env.length) part(ID + ".html").then(async (r) => { let t = await r.text(); if (!/"env":"\w/.test(t)) t = await (await fetch(RAW + ID + ".html", { cache: "no-store" })).text(); env = beatOf(JSON.parse(t.split('application/json">')[1].split("<\/script>")[0])); }).catch(() => {});
 audio.addEventListener("ended", () => { if (sound && !tail) tail = 0.001; });
 document.addEventListener("visibilitychange", () => { if (document.hidden) audio.pause(); else if (sound && !paused && scrub === null) audio.play().catch(() => {}); });
 function tick(dt) {
@@ -447,25 +453,30 @@ sent.onclick = async () => {
   say(await copy() ? "Link copied" : link.replace("https://", ""), 2600);
 };
 // the video goes straight into Instagram's story editor. It has to be here before the tap: Safari opens the share sheet only right from one.
-function load() { if (!phone || get) return; get = fetch("https://uonknomew.github.io/c/v/d27wb2.mp4").then((r) => { if (!r.ok) throw 0; return r.blob(); }).then((b) => (file = new File([b], "Mystery Girl lyric card.mp4", MP4))); get.catch(() => (get = null)); }
+function load() { if (!phone || get) return; get = part("v/" + ID + ".mp4", 80).then((r) => r.arrayBuffer()).then((b) => (file = new File([b], "Mystery Girl lyric card.mp4", MP4))); get.catch(() => (get = null)); }
 if (phone) {
-  const story = $("story"), go = $("go"), open = (on) => document.body.classList.toggle("steps", on);
+  const story = $("story");
   (mine ? story : sent).classList.add("white"); sent.classList.replace("round", "wide");
   sentText.hidden = false; story.hidden = false; $("full").lastElementChild.textContent = "Full song";
   if (mine) load();
-  // Instagram lets no app or page add a tappable link by itself, so the steps come first, while the video is loading
-  const wait = (on) => { go.setAttribute("aria-disabled", on); go.textContent = on ? "Getting the video…" : "Continue"; };
+  // one tap: the share sheet with the video in it. The card's link is copied on the way, for Instagram's Link sticker
+  const label = story.lastChild, name = label.textContent;
   story.onclick = async () => {
-    copy(); load(); open(true); wait(!file);
-    if (!file) { await get?.catch(() => {}); if (file) wait(false); else { wait(false); go.textContent = "Try again"; } }
+    if (!file) {
+      load(); label.textContent = "Getting it…"; story.setAttribute("aria-disabled", "true");
+      await get?.catch(() => {}); story.removeAttribute("aria-disabled"); label.textContent = file ? "Ready, tap" : "Try again";
+      return;
+    }
+    copy(); audio.pause(); paused = true; label.textContent = name;
+    try { await navigator.share({ files: [file] }); } catch (e) { if (e.name !== "AbortError") label.textContent = "Tap once more"; }
   };
-  $("veil").onclick = () => open(false);
-  addEventListener("keydown", (e) => { if (e.key === "Escape") open(false); });
-  go.onclick = async () => {
-    if (!file) return go.textContent === "Try again" && story.onclick();
-    copy(); audio.pause(); paused = true;
-    try { await navigator.share({ files: [file] }); open(false); } catch (e) { if (e.name !== "AbortError") go.textContent = "Tap once more"; }
-  };
+  // opened by Mac Tweaks, which does the taps from here: the whole screen is one button that opens the share sheet
+  if (auto) {
+    const hand = $("hand"), line = hand.lastElementChild;
+    hand.hidden = false;
+    (async () => { load(); await get?.catch(() => {}); line.textContent = file ? "Ready to share" : "The video didn't load"; })();
+    hand.onclick = async () => { if (!file) return; try { await navigator.share({ files: [file] }); line.textContent = "Video saved"; } catch { line.textContent = "Ready to share"; } };
+  }
 }
 
 // ---------- go ----------
@@ -476,6 +487,7 @@ function frame(n) {
     mix.v += ((mix.to - mix.m) * 210 - mix.v * 29) * dt; mix.m = clamp(mix.m + mix.v * dt);
     if (Math.abs(mix.to - mix.m) < 0.004) { if (mix.to) mix.a = mix.b; mix.m = 0; mix.v = 0; mix.to = null; settle(); }
   }
+  if (auto) return;   // nothing moves behind the plain page Mac Tweaks works with
   tick(dt); draw(dt); for (let i = 0; i < 2; i++) physics(dt / 2); paint(dt);
   requestAnimationFrame(frame);
 }
