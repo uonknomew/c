@@ -191,7 +191,7 @@ function fetchSound() {
   part("v/" + ID + ".m4a").then((r) => r.arrayBuffer()).then((b) => { audio.src = URL.createObjectURL(new Blob([b], { type: "audio/mp4" })); if (sound && !paused) hear(); }).catch(() => {});
 }
 audio.addEventListener("error", fetchSound); if (audio.error || audio.networkState === 3) fetchSound();
-if (!env.length) part(ID + ".html").then(async (r) => { let t = await r.text(); if (!/"env":"\w/.test(t)) t = await (await fetch(RAW + ID + ".html", { cache: "no-store" })).text(); env = beatOf(JSON.parse(t.split('application/json">')[1].split("</script>")[0])); }).catch(() => {});
+if (!env.length) part(ID + ".html").then(async (r) => { let t = await r.text(); if (!/"env":"\w/.test(t)) t = await (await fetch(RAW + ID + ".html", { cache: "no-store" })).text(); env = beatOf(JSON.parse(t.split('application/json">')[1].split("<\/script>")[0])); }).catch(() => {});
 audio.addEventListener("ended", () => { if (sound && !tail) tail = 0.001; });
 document.addEventListener("visibilitychange", () => { if (document.hidden) audio.pause(); else if (sound && !paused && scrub === null) audio.play().catch(() => {}); });
 function tick(dt) {
