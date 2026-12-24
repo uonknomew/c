@@ -97,7 +97,7 @@ const BASE = "https://uonknomew.github.io/c/", ID = "d27wb2", RAW = "https://raw
 // The page is online before the song has even been recorded. Whatever isn't there yet comes straight from the repo.
 async function part(f, tries = 40, body = "arrayBuffer") {
   for (let n = 0; n < tries; n++) {
-    for (const at of n % 2 ? [RAW, BASE] : [BASE, RAW]) try { const r = await fetch(at + f, n ? { cache: "no-store" } : {}); if (r.ok) return await r[body](); } catch {}
+    for (const at of n % 2 ? [RAW, BASE] : [BASE, RAW]) try { const r = await fetch(at + f, { cache: n ? "no-store" : "no-cache" }); if (r.ok) return await r[body](); } catch {}
     await new Promise((r) => setTimeout(r, 1500));
   }
   throw new Error(f);
