@@ -93,11 +93,11 @@ const calm = matchMedia("(prefers-reduced-motion:reduce)").matches, auto = locat
 const MP4 = { type: "video/mp4" }, phone = matchMedia("(pointer:coarse)").matches && !!navigator.share && !!window.File && !!navigator.canShare?.({ files: [new File([new Uint8Array(1)], "a.mp4", MP4)] });
 document.body.classList.toggle("phone", phone); document.body.classList.toggle("mine", phone && mine); document.body.classList.toggle("guest", !mine);
 if (!mine) $("by").innerHTML = "Made with <b>Spotify Tweaks for Mac</b>";
-const BASE = "https://uonknomew.github.io/c/", ID = "d27wb2", RAW = "https://raw.githubusercontent.com/" + location.hostname.split(".")[0] + "/" + (BASE.split("/")[3] || location.hostname) + "/HEAD/";
+const BASE = "https://uonknomew.github.io/c/", ID = "d27wb2", RAW = "https://raw.githubusercontent.com/" + BASE.split("/")[2].split(".")[0] + "/" + (BASE.split("/")[3] || BASE.split("/")[2]) + "/HEAD/";
 // The page is online before the song has even been recorded. Whatever isn't there yet comes straight from the repo.
-async function part(f, tries = 40) {
+async function part(f, tries = 40, body = "arrayBuffer") {
   for (let n = 0; n < tries; n++) {
-    for (const at of [BASE, RAW]) try { const r = await fetch(at + f, n ? { cache: "no-store" } : {}); if (r.ok) return r; } catch {}
+    for (const at of n % 2 ? [RAW, BASE] : [BASE, RAW]) try { const r = await fetch(at + f, n ? { cache: "no-store" } : {}); if (r.ok) return await r[body](); } catch {}
     await new Promise((r) => setTimeout(r, 1500));
   }
   throw new Error(f);
@@ -178,6 +178,7 @@ const timeAt = (u) => { const i = clamp(Math.floor(u), 0, last), a = start[i], b
 const lineAt = (t) => { let i = 0; for (let n = 0; n <= last; n++) if (t >= start[n] - 0.05) i = n; return i; };
 function hear() {   // only ever called straight from a tap: that is when a phone lets a page make sound
   sound = true; paused = false; tail = 0; document.body.classList.add("on");
+  if (audio.error) { audio.src = BASE + "v/" + ID + ".m4a"; fetchSound(); }   // a fresh start inside the tap, so the sound may begin by itself when it arrives
   try { audio.currentTime = clamp(clock, 0, DUR - 0.05); } catch {}
   audio.muted = false;
   audio.play()?.catch((e) => { if (e.name === "NotAllowedError") { sound = false; document.body.classList.remove("on"); } });
@@ -188,10 +189,11 @@ function pause(on) { paused = on; if (on) audio.pause(); else if (sound) hear();
 let late = false;
 function fetchSound() {
   if (late) return; late = true;
-  part("v/" + ID + ".m4a").then((r) => r.arrayBuffer()).then((b) => { audio.src = URL.createObjectURL(new Blob([b], { type: "audio/mp4" })); if (sound && !paused) hear(); }).catch(() => {});
+  part("v/" + ID + ".m4a").then((b) => { audio.src = URL.createObjectURL(new Blob([b], { type: "audio/mp4" })); if (sound && !paused) hear(); })
+    .catch(() => { late = false; sound = false; document.body.classList.remove("on"); });   // the words go on without it, the next tap tries again
 }
 audio.addEventListener("error", fetchSound); if (audio.error || audio.networkState === 3) fetchSound();
-if (!env.length) part(ID + ".html").then(async (r) => { let t = await r.text(); if (!/"env":"\w/.test(t)) t = await (await fetch(RAW + ID + ".html", { cache: "no-store" })).text(); env = beatOf(JSON.parse(t.split('application/json">')[1].split("<\/script>")[0])); }).catch(() => {});
+if (!env.length) part(ID + ".html", 40, "text").then(async (t) => { if (!/"env":"\w/.test(t)) t = await (await fetch(RAW + ID + ".html", { cache: "no-store" })).text(); env = beatOf(JSON.parse(t.split('application/json">')[1].split("<\/script>")[0])); }).catch(() => {});
 audio.addEventListener("ended", () => { if (sound && !tail) tail = 0.001; });
 document.addEventListener("visibilitychange", () => { if (document.hidden) audio.pause(); else if (sound && !paused && scrub === null) audio.play().catch(() => {}); });
 function tick(dt) {
@@ -453,7 +455,7 @@ sent.onclick = async () => {
   say(await copy() ? "Link copied" : link.replace("https://", ""), 2600);
 };
 // the video goes straight into Instagram's story editor. It has to be here before the tap: Safari opens the share sheet only right from one.
-function load() { if (!phone || get) return; get = part("v/" + ID + ".mp4", 80).then((r) => r.arrayBuffer()).then((b) => (file = new File([b], "Mystery Girl lyric card.mp4", MP4))); get.catch(() => (get = null)); }
+function load() { if (!phone || get) return; get = part("v/" + ID + ".mp4", 80).then((b) => (file = new File([b], "Mystery Girl lyric card.mp4", MP4))); get.catch(() => (get = null)); }
 if (phone) {
   const story = $("story");
   (mine ? story : sent).classList.add("white"); sent.classList.replace("round", "wide");
